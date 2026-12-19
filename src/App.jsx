@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   Droplet,
+  ShieldCheck,
 } from "lucide-react";
 import { companyInfo } from "./data";
 import DocModal from "./components/DocModal";
@@ -77,7 +78,7 @@ function ScrollManager() {
 function Layout({ children }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [docModal, setDocModal] = useState(null);
-  const handlePlaceholderClick = e => e.preventDefault();
+  const handlePlaceholderClick = (e) => e.preventDefault();
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
       <ScrollManager />
@@ -93,6 +94,11 @@ function Layout({ children }) {
             <span className="flex items-center gap-1 text-slate-300">
               <FileText className="w-3.5 h-3.5 text-amr-orange" />
               Registered: {companyInfo.udyam}
+            </span>
+            <span className="hidden md:inline text-slate-600">|</span>
+            <span className="flex items-center gap-1 text-slate-300">
+              <ShieldCheck className="w-3.5 h-3.5 text-amr-orange" />
+              GST: {companyInfo.gst}
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -160,7 +166,7 @@ function Layout({ children }) {
                 Filtration Technology
               </span>
               <div className="absolute top-full left-0 w-48 bg-white border border-slate-200 shadow-xl rounded-lg py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-50">
-                {companyInfo.products.map(p => (
+                {companyInfo.products.map((p) => (
                   <Link
                     key={p.id}
                     to={`/product/${p.id}`}
@@ -353,17 +359,27 @@ function Layout({ children }) {
             Reserved.
           </p>
           <div className="flex gap-4">
-            <button onClick={() => setDocModal('Privacy Policy')} className="hover:text-slate-400">
+            <button
+              onClick={() => setDocModal("Privacy Policy")}
+              className="hover:text-slate-400"
+            >
               Privacy Policy
             </button>
             <span>•</span>
-            <button onClick={() => setDocModal('Terms of Use')} className="hover:text-slate-400">
+            <button
+              onClick={() => setDocModal("Terms of Use")}
+              className="hover:text-slate-400"
+            >
               Terms of Use
             </button>
           </div>
         </div>
       </footer>
-      <DocModal open={!!docModal} title={docModal} onClose={() => setDocModal(null)} />
+      <DocModal
+        open={!!docModal}
+        title={docModal}
+        onClose={() => setDocModal(null)}
+      />
     </div>
   );
 }

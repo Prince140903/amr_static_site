@@ -10,6 +10,7 @@ export const companyInfo = {
   email: "info@amrengg.net",
   sales_email: "sales@amrengg.net",
   udyam: "MSME (UDYAM-MH-27-0132167)",
+  gst: "27AAJCN4978N1ZI",
   iso: "ISO 9001:2015 Certified",
   aboutShort:
     "Since our establishment in 2009, AMR Engineering Works has been a trusted industry leader in advanced water filtration technology and comprehensive engineering solutions.",

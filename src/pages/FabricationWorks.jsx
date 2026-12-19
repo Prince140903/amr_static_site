@@ -3,36 +3,58 @@ import { companyInfo } from "../data";
 import ClientsSlider from "../components/ClientsSlider";
 
 export default function FabricationWorks() {
-  const counts = {
-    1: 5,
-    2: 12,
-    3: 9,
-    4: 8,
-    5: 23,
-    6: 5,
-    7: 5,
-    8: 12,
-    9: 11,
-    10: 11,
-    11: 10,
-    12: 12,
-  };
-  const allImages = Object.entries(counts).flatMap(([p, count]) =>
-    Array.from({ length: count }, (_, i) => ({
-      src: `/fabrication/p${p}_${i + 1}.jpg`,
-      id: `p${p}_${i + 1}`,
-    }))
-  );
+  const imageNames = [
+    "AMR update .jpeg",
+    "IMG_20261116_110423777.jpg.jpeg",
+    "IMG_20261116_113810460.jpg.jpeg",
+    "IMG_20261116_113833884.jpg.jpeg",
+    "IMG_20261116_113949713.jpg.jpeg",
+    "IMG_20261116_114259643.jpg.jpeg",
+    "IMG_20261116_114345254.jpg.jpeg",
+    "IMG_20261116_114436747.jpg.jpeg",
+    "IMG_20261116_114511549.jpg.jpeg",
+    "IMG_20261116_114559307.jpg.jpeg",
+  ];
 
-  const [failedImages, setFailedImages] = useState([]);
+  const videoNames = [
+    "VID_20261116_110559945.mp4",
+    "VID_20261116_113711523.mp4",
+    "VID_20261116_114048904.mp4",
+  ];
+
+  const allImages = imageNames.map((name, i) => ({
+    src: `/assets/updated/${encodeURI(name)}`,
+    id: `updated-img-${i + 1}`,
+  }));
+
+  const allVideos = videoNames.map((name, i) => ({
+    src: `/assets/updated/${name}`,
+    id: `updated-video-${i + 1}`,
+  }));
+
+  const imageGroups = [
+    allImages.slice(0, 4),
+    allImages.slice(4, 7),
+    allImages.slice(7, 10),
+  ];
+
+  const mediaBlocks = [];
+  allVideos.forEach((video, i) => {
+    mediaBlocks.push({ type: "video", id: video.id, src: video.src });
+    if (imageGroups[i]?.length) {
+      mediaBlocks.push({
+        type: "images",
+        id: `grid-${i}`,
+        images: imageGroups[i],
+      });
+    }
+  });
+
+  const [_failedImages, setFailedImages] = useState([]);
 
   const handleImageError = src => {
     setFailedImages(prev => (prev.includes(src) ? prev : [...prev, src]));
   };
-
-  const validImages = allImages.filter(
-    image => !failedImages.includes(image.src)
-  );
 
   return (
     <>
@@ -56,7 +78,7 @@ export default function FabricationWorks() {
           <img
             src="/fabrication/banner.jpg"
             alt="fabrication Banner"
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain"
           />
 
           <div className="grid lg:grid-cols-2 gap-8">
@@ -125,22 +147,51 @@ export default function FabricationWorks() {
             <h2 className="text-2xl font-extrabold text-slate-900 mb-4 text-center">
               Gallery
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-              {validImages.map((image, i) => (
+            <p className="text-slate-600 text-center mb-12">
+              Fabrication & machining works executed by AMR Engineering Works.
+            </p>
+
+            {mediaBlocks.map((block) => {
+              if (block.type === "video") {
+                return (
+                  <div
+                    key={block.id}
+                    className="w-full h-[520px] bg-slate-200 rounded-2xl overflow-hidden border border-slate-200 flex items-center justify-center mb-12"
+                  >
+                    <video
+                      src={block.src}
+                      className="w-full h-full object-contain"
+                      controls
+                      playsInline
+                      muted
+                      preload="metadata"
+                    />
+                  </div>
+                );
+              }
+
+              return (
                 <div
-                  key={image.id}
-                  className="aspect-square overflow-hidden rounded-xl"
+                  key={block.id}
+                  className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-12"
                 >
-                  <img
-                    src={image.src}
-                    alt={`Fabrication ${image.id}`}
-                    className="w-full h-full object-contain"
-                    loading="lazy"
-                    onError={() => handleImageError(image.src)}
-                  />
+                  {block.images.map((image) => (
+                    <div
+                      key={image.id}
+                      className="aspect-square bg-slate-100 rounded-xl overflow-hidden border border-slate-200 flex items-center justify-center"
+                    >
+                      <img
+                        src={image.src}
+                        alt={`Fabrication ${image.id}`}
+                        className="w-full h-full object-contain"
+                        loading="lazy"
+                        onError={() => handleImageError(image.src)}
+                      />
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
