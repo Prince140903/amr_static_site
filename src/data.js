@@ -502,6 +502,50 @@ export const companyInfo = {
       image: "/assets/Products/ecosam.jpg",
     },
     {
+      id: "aquadisc",
+      category: "Disc Filters",
+      brand: "AQUADISC",
+      description:
+        'Automatic disc filters available in 3", 4", 6" & 8" sizes, featuring fully automatic self-cleaning cycles and the advanced "FILTER SMART" controller for precise, high-efficiency filtration.',
+      longDescription:
+        'AquaDisc Automatic Disc Filters are engineered for high-performance filtration with fully automatic self-cleaning operation. Available in 3", 4", 6" & 8" sizes, they are ideal for irrigation, industrial process water, and various demanding applications.\n\nFULLY AUTOMATIC OPERATION\nSaves time and energy with automatic self-cleaning cycles triggered by pressure differential, time interval, or manual initiation—ensuring the system always operates at peak efficiency without operator intervention.\n\nEFFICIENT BACK FLUSHING\nRequires significantly less water and time for effective self-cleaning of discs, minimizing water waste and reducing operational costs during each flush cycle.\n\nADVANCED CONTROL SYSTEM\nEquipped with the proprietary "FILTER SMART" controller for precise and efficient operation. The smart controller continuously monitors system conditions and adjusts cleaning cycles accordingly.\n\nHIGH FILTRATION EFFICIENCY\nDesigned for maximum filtration performance, even in challenging conditions with high sediment loads or variable water quality. The disc stack technology provides superior particle retention.\n\nMODULAR MANIFOLDS\nEasy to install and expand, adapting to various system needs. The modular design allows multiple filter units to be connected in parallel, scaling capacity with minimal footprint increase.\n\nCOMPACT DESIGN\nSpace-saving form factor ideal for various irrigation setups, greenhouses, municipal water treatment, and industrial installations where floor space is at a premium.',
+      keyBenefits: [
+        "Fully Automatic Operation — no operator intervention required",
+        "Self-cleaning triggered by pressure differential, timer, or manual start",
+        "Efficient back flushing with minimal water and time consumption",
+        'Available in 3", 4", 6" & 8" sizes',
+        '"FILTER SMART" controller for precise, intelligent operation',
+        "High filtration efficiency even in challenging conditions",
+        "Modular manifolds — easy to install and expand",
+        "Compact, space-saving design",
+      ],
+      features: [
+        {
+          title: "FULLY AUTOMATIC OPERATION",
+          description:
+            "Saves time and energy with automatic self-cleaning cycles based on pressure differential, time interval, or manual triggers — ensuring continuous peak performance without operator intervention.",
+        },
+        {
+          title: '"FILTER SMART" CONTROLLER',
+          description:
+            'Equipped with the advanced "FILTER SMART" controller for precise and efficient operation. The system continuously monitors conditions and adjusts cleaning cycles for optimal performance.',
+        },
+        {
+          title: "MODULAR & COMPACT DESIGN",
+          description:
+            "Modular manifolds make installation and system expansion straightforward, while the compact footprint keeps it suitable for tight spaces in irrigation, industrial, and municipal setups.",
+        },
+      ],
+      image: "/assets/Products/aquadisc1.jpg",
+      images: [
+        "/assets/Products/aquadisc1.jpg",
+        "/assets/Products/aquadisc2.jpg",
+        "/assets/Products/aquadisc3.jpg",
+        "/assets/Products/aquadisc4.jpg",
+        "/assets/Products/aquadisc5.jpg",
+      ],
+    },
+    {
       id: "mixsam",
       category: "Static Mixer",
       brand: "MIXSAM",

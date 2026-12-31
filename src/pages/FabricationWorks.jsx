@@ -141,6 +141,62 @@ export default function FabricationWorks() {
             </div>
           </div>
 
+          {/* Machine Inventory Table */}
+          <div>
+            <div className="text-center mb-8">
+              <div className="text-xs font-bold tracking-widest text-amr-orange uppercase mb-2">
+                Equipment
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                Machine Inventory Table
+              </h2>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+              <table className="w-full text-sm text-left border-collapse">
+                <thead>
+                  <tr className="bg-slate-800 text-white">
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Machine No.</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Machine Make</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Year of Manufacturing</th>
+                    <th className="px-4 py-3 font-semibold">Machine Between Center / Travel</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Machine Chuck Dia.</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Max Turn Length</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Max Turn Dia.</th>
+                    <th className="px-4 py-3 font-semibold whitespace-nowrap">Remark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    { no: 1,  make: "ACE Micromatic LT-2 LM-800",  year: "2023", travel: "350 mm × 800 mm", chuck: "250 mm", turnLen: "700 mm", turnDia: "300 mm", remark: "CNC Machine" },
+                    { no: 2,  make: "LMW LX20T-L5",                 year: "2026", travel: "200 mm × 400 mm", chuck: "200 mm", turnLen: "300 mm", turnDia: "220 mm", remark: "CNC Machine" },
+                    { no: 3,  make: "ACE Micromatic J300 LM",        year: "2025", travel: "200 mm × 300 mm", chuck: "200 mm", turnLen: "200 mm", turnDia: "220 mm", remark: "CNC Machine" },
+                    { no: 4,  make: "LMW LL20 L7",                   year: "2026", travel: "300 mm × 500 mm", chuck: "250 mm", turnLen: "600 mm", turnDia: "300 mm", remark: "CNC Machine" },
+                    { no: 5,  make: "Cosmos CVM 800",                 year: "2026", travel: "L 800 mm × W 500 mm × H 500 mm", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "VMC Machine" },
+                    { no: 6,  make: "ACE Micromatic V850",            year: "2023", travel: "L 800 mm × W 500 mm × H 500 mm", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "VMC Machine" },
+                    { no: 7,  make: "Lathe Machine",                  year: "NA",   travel: "NA", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "4 ft – 28 ft" },
+                    { no: 8,  make: "Milling Machine",                year: "NA",   travel: "NA", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "1 m × 500 mm" },
+                    { no: 9,  make: "Manual Drilling Machine",        year: "NA",   travel: "NA", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "300 mm Center Height" },
+                    { no: 10, make: "Radial Drill Machine",           year: "NA",   travel: "NA", chuck: "NA", turnLen: "NA", turnDia: "NA", remark: "1 m" },
+                  ].map((row, i) => (
+                    <tr
+                      key={row.no}
+                      className={`border-t border-slate-100 ${i % 2 === 0 ? "bg-white" : "bg-slate-50"} hover:bg-orange-50 transition-colors`}
+                    >
+                      <td className="px-4 py-3 font-semibold text-slate-700 text-center">{row.no}</td>
+                      <td className="px-4 py-3 font-medium text-slate-800">{row.make}</td>
+                      <td className="px-4 py-3 text-slate-600 text-center">{row.year}</td>
+                      <td className="px-4 py-3 text-slate-600">{row.travel}</td>
+                      <td className="px-4 py-3 text-slate-600 text-center">{row.chuck}</td>
+                      <td className="px-4 py-3 text-slate-600 text-center">{row.turnLen}</td>
+                      <td className="px-4 py-3 text-slate-600 text-center">{row.turnDia}</td>
+                      <td className="px-4 py-3 text-slate-600 font-medium">{row.remark}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
           <ClientsSlider clients={companyInfo.clients} />
 
           <div>
